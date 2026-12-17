@@ -65,6 +65,15 @@ body {
 button, a, [role="button"], [role="tab"], [role="switch"], label { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 input, textarea { font-size: 16px; user-select: text; } /* 16px stops iOS zooming on focus */
 .app-frame { height: 100dvh; display: flex; flex-direction: column; position: relative; overflow: hidden; background: var(--bg); }
+/* pan only: iOS Safari ignores user-scalable=no, so this is what stops pinch and double-tap zoom there */
+.app-frame { touch-action: pan-x pan-y; }
+/* Opened directly on a wide screen: a phone-width column on the dark background */
+@media (min-width: 600px) {
+  .app-frame-column { max-width: 430px; margin-inline: auto; border-inline: 1px solid var(--line); }
+}
+@media (min-width: 600px) and (min-height: 600px) {
+  .app-frame-column { height: min(100dvh - 48px, 932px); margin-top: max(24px, (100dvh - 932px) / 2); border: 1px solid var(--line); border-radius: 28px; }
+}
 .app-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .app-scroll::-webkit-scrollbar { display: none; }
 .safe-top { padding-top: max(18px, env(safe-area-inset-top)); }
@@ -76,6 +85,9 @@ input, textarea { font-size: 16px; user-select: text; } /* 16px stops iOS zoomin
 @utility big { font-family: var(--font-mono); font-weight: 500; letter-spacing: -.06em; line-height: 1; font-variant-numeric: tabular-nums; }
 @utility lbl { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--tx-3); }
 @utility press { transition: transform .15s, background-color .2s, opacity .2s; &:active { transform: scale(.97); } }
+
+/* Grows the touch area of a small control to 44px without changing how it looks */
+@utility hit { position: relative; &::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

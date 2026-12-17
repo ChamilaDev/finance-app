@@ -44,3 +44,11 @@ export const CARD_FLIP_MS = 700;
 export const FACE_SCAN_MS = 1500;
 export const SENDING_MS = 1100;
 export const SLIDE_CONFIRM_AT = 0.85; // fraction of the track the knob must pass
+
+/** Screens that aren't pushed. over = a pushed screen is arriving or leaving on top, so shift aside like iOS; otherwise fade. */
+export const baseScreen: Variants = {
+  enter: (over: boolean) => (over ? { x: '-24%', opacity: 1 } : { x: 0, opacity: 0 }),
+  center: { x: 0, opacity: 1, transition: { duration: 0.3, ease } },
+  exit: (over: boolean) =>
+    over ? { x: '-24%', transition: { duration: 0.45, ease } } : { opacity: 0, transition: { duration: 0.2 } }
+};
