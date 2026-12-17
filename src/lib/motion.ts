@@ -35,6 +35,7 @@ export const TOAST_MS = 2000;
 /** Counting numbers */
 export const COUNT_UP_MS = 900;        // first load
 export const COUNT_SWITCH_MS = 600;    // switching account
+export const COUNT_UPDATE_MS = 400;        // a total changing after an edit
 export const easeOutCubic = (p: number) => 1 - Math.pow(1 - p, 3);
 
 /** Durations used by specific pieces */

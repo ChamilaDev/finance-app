@@ -9,11 +9,11 @@ import { Avatar } from '@/components/ui/Avatar'
 import { Chip } from '@/components/ui/Chip'
 import { IconButton } from '@/components/ui/IconButton'
 import { Ring } from '@/components/ui/Ring'
-import { ACCOUNTS, BUDGETS, MONTH, TODAY, USER } from '@/data/demo'
+import { ACCOUNTS, MONTH, TODAY, USER } from '@/data/demo'
 import { rise, stagger } from '@/lib/motion'
-import { cn, dollars, money } from '@/lib/utils'
+import { cn, dollars, money, shortMoney } from '@/lib/utils'
 import { useApp } from '@/store/app'
-import { useAccount, useTransactions } from '@/store/money'
+import { useAccount, useBudget, useTransactions } from '@/store/money'
 import { toast } from '@/store/toast'
 
 export function Home() {
@@ -137,7 +137,8 @@ function ActionIcon({ icon: Icon, primary = false }: { icon: LucideIcon; primary
 
 function MonthCard() {
   const hidden = useApp((s) => s.hideBalances)
-  const used = MONTH.spent / MONTH.budget
+  const budget = useBudget()
+  const used = budget.spent / budget.limit
 
   return (
     <motion.div variants={rise}>
@@ -152,19 +153,19 @@ function MonthCard() {
         <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
           <span className="lbl">{MONTH.label} so far</span>
           <b className="num text-xl">
-            <Masked hidden={hidden}>{money(MONTH.spent)}</Masked>
+            <Masked hidden={hidden}>{money(budget.spent)}</Masked>
           </b>
           <span className="text-xs text-tx-3">
             of{' '}
             <span className="num text-[11px]">
-              <Masked hidden={hidden}>{dollars(MONTH.budget)}</Masked>
+              <Masked hidden={hidden}>{dollars(budget.limit)}</Masked>
             </span>{' '}
             budget · <span className="num text-[11px]">{MONTH.daysLeft}</span> days left
           </span>
           <span className="mt-1.5 text-xs font-semibold text-mint">
             Safe to spend today:{' '}
             <span className="num">
-              <Masked hidden={hidden}>{money(MONTH.safeToSpendToday)}</Masked>
+              <Masked hidden={hidden}>{money(budget.perDay)}</Masked>
             </span>
           </span>
         </span>
@@ -174,22 +175,21 @@ function MonthCard() {
   )
 }
 
-const EATING_OUT = BUDGETS.find((b) => b.category === 'eating')
-
 function EatingOutTip() {
   const { tipDismissed, dismissTip, hideBalances } = useApp()
   const reduced = useReducedMotionConfig()
-  if (!EATING_OUT) return null
-  const { spent, limit } = EATING_OUT
+  const eating = useBudget().categories.find((c) => c.category === 'eating')
+  if (!eating) return null
+  const { spent, limit } = eating
   const amount = (n: number) => (
     <span className="num">
-      <Masked hidden={hideBalances}>{dollars(n)}</Masked>
+      <Masked hidden={hideBalances}>{shortMoney(n)}</Masked>
     </span>
   )
 
   return (
     <AnimatePresence initial={false}>
-      {!tipDismissed && (
+      {!tipDismissed && spent > limit && (
         // Closes up its own height and the 20px gap below it
         <motion.div
           variants={rise}
@@ -202,7 +202,7 @@ function EatingOutTip() {
               <Utensils size={18} strokeWidth={1.7} aria-hidden="true" />
             </span>
             <div className="flex flex-1 flex-col items-start gap-1">
-              <b className="text-[13.5px]">Eating out is {amount(spent - limit)} over</b>
+              <b className="text-[13.5px]">Eating out is {amount(Math.round((spent - limit) * 100) / 100)} over</b>
               <p className="text-xs leading-normal text-tx-2">
                 You’ve spent {amount(spent)} of {amount(limit)}. Cooking twice this week would bring you back under.
               </p>

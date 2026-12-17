@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useDragControls, useIsPresent } from 'motion/r
 import { type ReactNode, type RefObject, useContext, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { FrameContext, type Frame } from '@/components/app/frame-context'
+import { LayerActiveContext } from '@/components/app/layer-context'
 import { backdrop, sheet, SHEET_CLOSE_DRAG } from '@/lib/motion'
 
 interface SheetProps {
@@ -15,9 +16,10 @@ interface SheetProps {
 /** Bottom sheet. Closes with a backdrop tap, a downward drag or Escape. */
 export function Sheet({ open, ...props }: SheetProps) {
   const frame = useContext(FrameContext)
+  const screenActive = useContext(LayerActiveContext)
   if (!frame) return null
   return createPortal(
-    <AnimatePresence>{open && <SheetPanel frame={frame} {...props} />}</AnimatePresence>,
+    <AnimatePresence>{open && screenActive && <SheetPanel frame={frame} {...props} />}</AnimatePresence>,
     frame.overlay,
   )
 }

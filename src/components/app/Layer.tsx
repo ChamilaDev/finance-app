@@ -1,10 +1,12 @@
 import { motion, PresenceContext, useIsPresent, usePresenceData, type Variants } from 'motion/react'
-import type { ReactNode } from 'react'
+import { type ReactNode, useContext } from 'react'
+import { LayerActiveContext } from '@/components/app/layer-context'
 import { cn } from '@/lib/utils'
 
 /** One full-size screen that animates with the enter / center / exit variants. Goes inside <AnimatePresence>. */
 export function Layer({ variants, className, children }: { variants: Variants; className?: string; children: ReactNode }) {
   const present = useIsPresent()
+  const active = useContext(LayerActiveContext) && present
   const custom: unknown = usePresenceData()
   return (
     <motion.div
@@ -18,7 +20,9 @@ export function Layer({ variants, className, children }: { variants: Variants; c
     >
       {/* AnimatePresence initial={false} is only about this layer. Without this it would also stop a screen's own
           entrance animations (rings, staggered rows) on first load. */}
-      <PresenceContext.Provider value={null}>{children}</PresenceContext.Provider>
+      <PresenceContext.Provider value={null}>
+        <LayerActiveContext.Provider value={active}>{children}</LayerActiveContext.Provider>
+      </PresenceContext.Provider>
     </motion.div>
   )
 }
