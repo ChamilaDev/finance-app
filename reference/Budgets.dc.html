@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fathom — Budgets</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fathom.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=Martian+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fa" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<div class="scr">
+<div class="col" style="padding: 22px 20px 24px; gap: 18px">
+<div class="row sp up a1"><h1 class="h1">Budgets</h1><div class="seg" style="width: 190px"><sc-for list="{{months}}" as="m" hint-placeholder-count="3"><button type="button" class="{{m.cls}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for></div></div>
+<div class="card up a2" style="padding: 18px 18px 16px">
+<div class="row sp" style="align-items: flex-end"><div class="col"><span class="lbl">Left to spend</span><span class="big" style="font-size: 38px; margin-top: 6px">{{left}}</span></div><div class="col" style="align-items: flex-end"><span class="lbl">Per day</span><b class="num" style="font-size: 18px; color: var(--mint)">{{perDay}}</b></div></div>
+<div style="height: 12px; border-radius: 6px; background: var(--card-2); margin-top: 14px; overflow: hidden; display: flex; gap: 2px"><sc-for list="{{stack}}" as="s" hint-placeholder-count="6"><span style="width: {{s.w}}; height: 100%; background: {{s.c}}; transform-origin: left; animation: fa-grow .9s both; animation-delay: {{s.d}}"></span></sc-for></div>
+<div class="row sp xs t3" style="margin-top: 8px"><span>{{spent}} spent</span><span>{{total}} budget</span></div>
+</div>
+<div class="card up a3" style="padding: 16px 18px">
+<div class="row sp"><span class="lbl">December, day by day</span><span class="xs t3">Tap a day</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-top: 12px"><sc-for list="{{dow}}" as="d" hint-placeholder-count="7"><span class="xs t3" style="text-align: center">{{d.l}}</span></sc-for><sc-for list="{{cal}}" as="c" hint-placeholder-count="31"><button type="button" onClick="{{c.pick}}" aria-label="{{c.aria}}" style="aspect-ratio: 1 / 1; border-radius: 9px; border: {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; font: 600 11px 'Martian Mono', monospace; cursor: pointer; grid-column: {{c.gc}}; padding: 0">{{c.n}}</button></sc-for></div>
+<div class="row sp sm" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line)"><span class="t2">{{dayLabel}}</span><b class="num">{{dayAmt}}</b></div>
+</div>
+<div class="col up a4" style="gap: 10px">
+<div class="row sp"><b class="h2">By category</b><span class="xs t3">Tap to change a limit</span></div>
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><div class="card" style="padding: 14px 16px; border: 1px solid {{c.bd}}">
+<button type="button" onClick="{{c.pick}}" class="row" style="gap: 12px; width: 100%; border: 0; background: none; padding: 0; cursor: pointer; text-align: left"><span class="ci" style="width: 36px; height: 36px; border-radius: 12px; background: {{c.soft}}; color: {{c.col}}">{{c.ini}}</span><span class="col grow"><span class="row sp"><b class="sm">{{c.name}}</b><span class="num xs"><b style="color: {{c.amtC}}">{{c.spent}}</b><span class="t3"> / {{c.limit}}</span></span></span><span class="bar" style="margin-top: 8px; height: 6px"><span style="width: {{c.w}}; background: {{c.col}}"></span></span><span class="xs" style="margin-top: 6px; color: {{c.noteC}}">{{c.note}}</span></span></button>
+<sc-if value="{{c.editing}}" hint-placeholder-val="{{ false }}"><div class="row sp" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); animation: fa-up .3s both"><span class="sm t2">Monthly limit</span><div class="row" style="gap: 8px"><button type="button" class="icb" style="width: 36px; height: 36px" aria-label="Lower limit" onClick="{{c.dec}}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button><b class="num" style="min-width: 70px; text-align: center">{{c.limit}}</b><button type="button" class="icb" style="width: 36px; height: 36px" aria-label="Raise limit" onClick="{{c.inc}}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div></div></sc-if>
+</div></sc-for>
+</div>
+</div>
+</div>
+<nav class="tabs" aria-label="Main">
+<a href="Home.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10"></path></svg>Home<span class="dot"></span></a>
+<a href="Activity.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>Activity<span class="dot"></span></a>
+<a href="Send.dc.html" aria-label="Send money" style="width: 52px; height: 52px; border-radius: 18px; background: var(--cream); color: #1a1814; display: grid; place-items: center; margin-top: -2px"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></a>
+<a href="Budgets.dc.html" class="tab on"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 15.9A10 10 0 1 1 8 2.8M22 12A10 10 0 0 0 12 2v10z"></path></svg>Budgets<span class="dot"></span></a>
+<a href="Card.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM2 10h20M6 15h4"></path></svg>Card<span class="dot"></span></a>
+</nav>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const CAT = {
+  coffee: ['Eating out', '#ff8a6b', 'rgba(255,138,107,.14)'], food: ['Eating out', '#ff8a6b', 'rgba(255,138,107,.14)'], groc: ['Groceries', '#7fd4a4', 'rgba(127,212,164,.14)'],
+  trans: ['Transport', '#86b7ff', 'rgba(134,183,255,.14)'], bills: ['Bills', '#f2c46b', 'rgba(242,196,107,.14)'], shop: ['Shopping', '#c3a6ff', 'rgba(195,166,255,.14)'],
+  fun: ['Fun', '#f29ccf', 'rgba(242,156,207,.14)'], inc: ['Income', '#7fd4a4', 'rgba(127,212,164,.14)'], xfer: ['Transfer', '#bdb6a8', 'rgba(189,182,168,.12)']
+};
+const TX = [
+  ['Today', 'Kopi Corner', 'coffee', -4.80, '8:12 am', 'KC'],
+  ['Today', 'FreshMart', 'groc', -62.35, '7:40 am', 'FM'],
+  ['Today', 'Metro card top-up', 'trans', -20.00, '7:31 am', 'MT'],
+  ['Yesterday', 'Salary · Northwind Labs', 'inc', 2600.00, '9:00 am', 'NL'],
+  ['Yesterday', 'Pizza Napoli', 'food', -38.40, '8:47 pm', 'PN'],
+  ['Yesterday', 'Asel Perera', 'xfer', 45.00, '6:02 pm', 'AP'],
+  ['Sun 13 Dec', 'City Power', 'bills', -86.20, 'Direct debit', 'CP'],
+  ['Sun 13 Dec', 'Streamly', 'fun', -12.99, 'Subscription', 'ST'],
+  ['Sun 13 Dec', 'Sunday Market', 'groc', -23.10, '10:15 am', 'SM'],
+  ['Sat 12 Dec', 'Threadline', 'shop', -54.00, 'Online', 'TL'],
+  ['Sat 12 Dec', 'Ride share', 'trans', -11.40, '11:52 pm', 'RS']
+];
+const money = (n, sign) => (sign && n > 0 ? '+' : n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const PEOPLE = [['Asel', 'AP', '#86b7ff'], ['Maya', 'MS', '#c3a6ff'], ['Tharindu', 'TW', '#f2c46b'], ['Mum', 'M', '#7fd4a4'], ['Ishan', 'IR', '#ff8a6b']];
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const C = [['Groceries', 'GR', 412.00, 500, '#7fd4a4', 'rgba(127,212,164,.14)'], ['Eating out', 'EO', 286.00, 250, '#ff8a6b', 'rgba(255,138,107,.14)'], ['Transport', 'TR', 148.00, 200, '#86b7ff', 'rgba(134,183,255,.14)'], ['Bills', 'BL', 980.00, 1000, '#f2c46b', 'rgba(242,196,107,.14)'], ['Shopping', 'SH', 214.00, 300, '#c3a6ff', 'rgba(195,166,255,.14)'], ['Fun', 'FN', 106.80, 150, '#f29ccf', 'rgba(242,156,207,.14)']];
+    const lim = st.lim || {};
+    const L = (i) => lim[i] ?? C[i][3];
+    const spent = C.reduce((s, c) => s + c[2], 0);
+    const total = C.reduce((s, c, i) => s + L(i), 0);
+    const left = total - spent;
+    const DS = [560, 48.2, 36.5, 71.9, 120.4, 88.6, 95.4, 64.3, 410, 57.6, 88.9, 65.4, 122.3, 230.15, 87.15];
+    const sd = st.day ?? 15;
+    const max = 560;
+    const ed = st.ed;
+    const mi = st.m ?? 1;
+    return {
+      months: ['Nov', 'Dec', 'Jan'].map((label, i) => ({ label, cls: i === mi ? 'on' : '', pick: () => this.setState({ m: i }) })),
+      left: money(Math.max(0, left)), perDay: money(Math.max(0, left) / 16) + ' a day', spent: money(spent), total: money(total),
+      stack: C.map((c, i) => ({ w: (c[2] / total * 100).toFixed(2) + '%', c: c[4], d: (i * 0.06).toFixed(2) + 's' })),
+      dow: ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l) => ({ l })),
+      cal: Array.from({ length: 31 }, (_, i) => { const n = i + 1; const v = DS[i]; const fut = n > 15; const a = v ? Math.min(1, 0.15 + v / max * 0.85) : 0; const on = n === sd;
+        return { n, gc: n === 1 ? '2' : 'auto', bg: fut ? 'transparent' : 'rgba(239,230,210,' + a.toFixed(2) + ')', fg: fut ? 'var(--tx-4)' : a > 0.55 ? '#1a1814' : 'var(--tx-2)', bd: on ? '2px solid var(--mint)' : fut ? '1px dashed var(--line-2)' : '0', aria: n + ' December' + (fut ? '' : ', spent ' + money(v)), pick: () => this.setState({ day: n }) }; }),
+      dayLabel: (sd === 15 ? 'Today, ' : '') + sd + ' December', dayAmt: sd > 15 ? 'Not yet' : money(DS[sd - 1]),
+      cats: C.map(([name, ini, sp, , col, soft], i) => { const l = L(i); const over = sp > l; const pct = sp / l;
+        return { name, ini, col, soft, spent: money(sp), limit: '$' + l, w: Math.min(100, pct * 100).toFixed(1) + '%', amtC: over ? 'var(--coral)' : 'var(--tx)', bd: over ? 'rgba(255,138,107,.35)' : 'transparent',
+          note: over ? money(sp - l) + ' over · ' + money((sp - l) / 16) + ' less a day fixes it' : money(l - sp) + ' left', noteC: over ? 'var(--coral)' : pct > 0.9 ? 'var(--sun)' : 'var(--tx-3)',
+          editing: ed === i, pick: () => this.setState({ ed: ed === i ? null : i }), inc: () => this.setState({ lim: { ...lim, [i]: l + 25 } }), dec: () => this.setState({ lim: { ...lim, [i]: Math.max(25, l - 25) } }) }; })
+    };
+  }
+}
+
+</script>
+</body>
+</html>

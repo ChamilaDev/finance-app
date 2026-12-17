@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fathom — Send money</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fathom.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=Martian+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fa" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<div class="row sp" style="padding: 18px 20px 6px; flex: none"><a href="Home.dc.html" class="icb" aria-label="Back"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a><b class="h2">{{title}}</b><span style="width: 40px"></span></div>
+<sc-if value="{{stepPick}}" hint-placeholder-val="{{ false }}">
+<div class="col scr" style="padding: 10px 20px 24px; gap: 16px">
+<label class="row" style="gap: 10px; height: 46px; padding: 0 14px; border-radius: 16px; background: var(--card)"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg><input placeholder="Name, phone or account" aria-label="Find someone" style="flex: 1; border: 0; outline: 0; background: transparent; color: var(--tx); font: inherit; min-width: 0"></label>
+<span class="lbl">Recent</span>
+<div class="row" style="gap: 14px; overflow-x: auto; scrollbar-width: none"><sc-for list="{{people}}" as="p" hint-placeholder-count="5"><button type="button" onClick="{{p.pick}}" class="col" style="align-items: center; gap: 6px; border: 0; background: none; cursor: pointer; width: 58px"><span style="width: 54px; height: 54px; border-radius: 50%; background: {{p.c}}; color: #12110f; display: grid; place-items: center; font-weight: 700; animation: fa-pop .35s both; animation-delay: {{p.d}}">{{p.ini}}</span><span class="xs">{{p.name}}</span></button></sc-for></div>
+<span class="lbl" style="margin-top: 6px">Everyone</span>
+<sc-for list="{{people}}" as="p" hint-placeholder-count="5"><button type="button" onClick="{{p.pick}}" class="row" style="gap: 12px; padding: 8px 0; border: 0; background: none; width: 100%; text-align: left; cursor: pointer"><span style="width: 42px; height: 42px; border-radius: 50%; background: {{p.c}}; color: #12110f; display: grid; place-items: center; font-weight: 700; font-size: 13px">{{p.ini}}</span><span class="col grow"><b class="sm">{{p.full}}</b><span class="xs t3">{{p.acct}}</span></span><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></sc-for>
+<button type="button" class="btn btn-d" style="margin-top: 4px"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"></path></svg>Scan a QR code</button>
+</div>
+</sc-if>
+<sc-if value="{{stepAmt}}" hint-placeholder-val="{{ true }}">
+<div class="col" style="flex: 1; padding: 6px 20px 24px; gap: 14px; min-height: 0">
+<button type="button" onClick="{{repick}}" class="row" style="gap: 10px; align-self: center; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--card); border: 0; cursor: pointer"><span style="width: 32px; height: 32px; border-radius: 50%; background: {{to.c}}; color: #12110f; display: grid; place-items: center; font-weight: 700; font-size: 12px">{{to.ini}}</span><b class="sm">To {{to.full}}</b><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div class="col" style="align-items: center; gap: 6px; margin-top: 10px"><span class="big" style="font-size: 64px; color: {{amtC}}; animation: {{shake}}" aria-live="polite">${{amount}}</span><span class="xs" style="color: {{hintC}}">{{hint}}</span></div>
+<div class="row" style="gap: 6px; justify-content: center"><sc-for list="{{quick}}" as="q" hint-placeholder-count="3"><button type="button" class="chip" onClick="{{q.pick}}">{{q.label}}</button></sc-for></div>
+<label class="row" style="gap: 10px; height: 44px; padding: 0 14px; border-radius: 14px; background: var(--card)"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"></path></svg><input value="{{note}}" onInput="{{setNote}}" placeholder="What’s it for?" aria-label="Note" style="flex: 1; border: 0; outline: 0; background: transparent; color: var(--tx); font: inherit; min-width: 0"></label>
+<span class="grow"></span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{keys}}" as="k" hint-placeholder-count="12"><button type="button" onClick="{{k.press}}" aria-label="{{k.aria}}" class="num" style="height: 54px; border-radius: 16px; border: 0; background: transparent; color: var(--tx); font-size: 24px; cursor: pointer; display: grid; place-items: center">{{k.label}}</button></sc-for></div>
+<button type="button" class="btn btn-c" style="width: 100%; opacity: {{revOp}}" onClick="{{review}}">Review</button>
+</div>
+</sc-if>
+<sc-if value="{{stepDone}}" hint-placeholder-val="{{ false }}">
+<div class="col" style="flex: 1; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center">
+<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="rgba(127,212,164,.12)"></circle><circle cx="60" cy="60" r="38" fill="#7fd4a4" style="animation: fa-pop .4s both"></circle><path d="M44 61l11 11 22-24" fill="none" stroke="#12110f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray: 60; stroke-dashoffset: 60; animation: fa-draw .5s .3s var(--ease) forwards"></path></svg>
+<span class="big" style="font-size: 44px">${{amount}}</span>
+<b class="h2">Sent to {{to.full}}</b>
+<span class="sm t3">{{doneNote}}</span>
+<div class="col" style="gap: 10px; width: 100%; margin-top: 18px"><a href="Home.dc.html" class="btn btn-c">Done</a><button type="button" class="btn btn-d" onClick="{{again}}">Send again</button></div>
+</div>
+</sc-if>
+<sc-if value="{{confirm}}" hint-placeholder-val="{{ false }}">
+<div class="scrim" onClick="{{cancel}}"></div>
+<div class="sheet" role="dialog" aria-label="Confirm payment">
+<div class="grab"></div>
+<div class="col" style="gap: 4px; align-items: center; text-align: center"><span class="lbl">You’re sending</span><span class="big" style="font-size: 40px">${{amount}}</span><span class="sm t2">to {{to.full}} · {{to.acct}}</span></div>
+<div class="col" style="margin-top: 16px; border-radius: 18px; background: var(--card); padding: 4px 16px">
+<div class="row sp sm" style="padding: 11px 0; border-bottom: 1px solid var(--line)"><span class="t3">From</span><span>Everyday · $4,182.40</span></div>
+<div class="row sp sm" style="padding: 11px 0; border-bottom: 1px solid var(--line)"><span class="t3">Arrives</span><span>Instantly</span></div>
+<div class="row sp sm" style="padding: 11px 0"><span class="t3">Fee</span><span style="color: var(--mint)">Free</span></div>
+</div>
+<button type="button" onClick="{{slide}}" aria-label="Slide to send" style="position: relative; width: 100%; height: 64px; margin-top: 18px; border-radius: 22px; border: 0; background: var(--card); cursor: pointer; overflow: hidden; padding: 0">
+<span style="position: absolute; inset: 0; width: {{fillW}}; background: rgba(127,212,164,.18); transition: width .7s cubic-bezier(.2,.8,.2,1)"></span>
+<span class="sm t2" style="position: relative; font-weight: 600">{{slideText}}</span>
+<span style="position: absolute; top: 6px; left: {{knobX}}; width: 52px; height: 52px; border-radius: 17px; background: var(--mint); color: #12110f; display: grid; place-items: center; transition: left .7s cubic-bezier(.2,.8,.2,1); animation: {{knobAnim}}"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</button>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const CAT = {
+  coffee: ['Eating out', '#ff8a6b', 'rgba(255,138,107,.14)'], food: ['Eating out', '#ff8a6b', 'rgba(255,138,107,.14)'], groc: ['Groceries', '#7fd4a4', 'rgba(127,212,164,.14)'],
+  trans: ['Transport', '#86b7ff', 'rgba(134,183,255,.14)'], bills: ['Bills', '#f2c46b', 'rgba(242,196,107,.14)'], shop: ['Shopping', '#c3a6ff', 'rgba(195,166,255,.14)'],
+  fun: ['Fun', '#f29ccf', 'rgba(242,156,207,.14)'], inc: ['Income', '#7fd4a4', 'rgba(127,212,164,.14)'], xfer: ['Transfer', '#bdb6a8', 'rgba(189,182,168,.12)']
+};
+const TX = [
+  ['Today', 'Kopi Corner', 'coffee', -4.80, '8:12 am', 'KC'],
+  ['Today', 'FreshMart', 'groc', -62.35, '7:40 am', 'FM'],
+  ['Today', 'Metro card top-up', 'trans', -20.00, '7:31 am', 'MT'],
+  ['Yesterday', 'Salary · Northwind Labs', 'inc', 2600.00, '9:00 am', 'NL'],
+  ['Yesterday', 'Pizza Napoli', 'food', -38.40, '8:47 pm', 'PN'],
+  ['Yesterday', 'Asel Perera', 'xfer', 45.00, '6:02 pm', 'AP'],
+  ['Sun 13 Dec', 'City Power', 'bills', -86.20, 'Direct debit', 'CP'],
+  ['Sun 13 Dec', 'Streamly', 'fun', -12.99, 'Subscription', 'ST'],
+  ['Sun 13 Dec', 'Sunday Market', 'groc', -23.10, '10:15 am', 'SM'],
+  ['Sat 12 Dec', 'Threadline', 'shop', -54.00, 'Online', 'TL'],
+  ['Sat 12 Dec', 'Ride share', 'trans', -11.40, '11:52 pm', 'RS']
+];
+const money = (n, sign) => (sign && n > 0 ? '+' : n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const PEOPLE = [['Asel', 'AP', '#86b7ff'], ['Maya', 'MS', '#c3a6ff'], ['Tharindu', 'TW', '#f2c46b'], ['Mum', 'M', '#7fd4a4'], ['Ishan', 'IR', '#ff8a6b']];
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const st = this.state || {};
+    const step = st.step || 'amt';
+    const P = PEOPLE.map(([name, ini, c], i) => ({ name, ini, c, full: ['Asel Perera', 'Maya Silva', 'Tharindu Wijesekara', 'Mum', 'Ishan Rodrigo'][i], acct: ['Fathom · @asel', 'Fathom · @maya.s', 'Bank account ···· 2290', 'Fathom · @kumari', 'Bank account ···· 7714'][i] }));
+    const to = P[st.to ?? 0];
+    const amt = st.amt ?? '40';
+    const num = parseFloat(amt || '0');
+    const over = num > 4182.40;
+    const press = (k) => { let a = amt === '0' ? '' : amt; if (k === 'del') a = a.slice(0, -1); else if (k === '.') { if (!a.includes('.')) a = (a || '0') + '.'; } else { if (a.includes('.') && a.split('.')[1].length >= 2) return; if (a.replace('.', '').length >= 7) return; a += k; } this.setState({ amt: a || '0', err: false }); };
+    const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del'];
+    const ph = st.ph || 'idle';
+    return {
+      title: step === 'pick' ? 'Send to' : step === 'done' ? '' : 'Send money',
+      stepPick: step === 'pick', stepAmt: step === 'amt', stepDone: step === 'done',
+      people: P.map((p, i) => ({ ...p, d: (i * 0.05).toFixed(2) + 's', pick: () => this.setState({ to: i, step: 'amt' }) })),
+      repick: () => this.setState({ step: 'pick' }), to,
+      amount: (st.amt ?? '40') === '' ? '0' : (num % 1 === 0 && !amt.includes('.') ? num.toLocaleString('en-US') : amt), amtC: over ? 'var(--coral)' : 'var(--tx)', shake: st.err ? 'fa-shake .4s' : 'none',
+      hint: over ? 'More than your Everyday balance' : 'From Everyday · $4,182.40 available', hintC: over ? 'var(--coral)' : 'var(--tx-3)',
+      quick: [['$10', '10'], ['$25', '25'], ['$50', '50']].map(([label, v]) => ({ label, pick: () => this.setState({ amt: v }) })),
+      note: st.note ?? 'Pizza on Sunday', setNote: (e) => this.setState({ note: e.target.value }),
+      keys: KEYS.map((k) => ({ label: k === 'del' ? '←' : k, aria: k === 'del' ? 'Delete' : k, press: () => press(k) })),
+      revOp: num > 0 && !over ? 1 : 0.4, review: () => { if (num > 0 && !over) this.setState({ confirm: true, ph: 'idle' }); else this.setState({ err: true }); },
+      confirm: !!st.confirm, cancel: () => { if (ph === 'idle') this.setState({ confirm: false }); },
+      fillW: ph === 'idle' ? '0%' : '100%', knobX: ph === 'idle' ? '6px' : 'calc(100% - 58px)', knobAnim: ph === 'idle' ? 'fa-pulse 2s infinite' : 'none',
+      slideText: ph === 'idle' ? 'Slide to send' : 'Sending…',
+      slide: () => { if (ph !== 'idle') return; this.setState({ ph: 'go' }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ confirm: false, step: 'done' }), 1100); },
+      doneNote: (st.note ?? 'Pizza on Sunday') ? '“' + (st.note ?? 'Pizza on Sunday') + '” · arrived just now' : 'Arrived just now',
+      again: () => this.setState({ step: 'amt', amt: '0' })
+    };
+  }
+}
+
+</script>
+</body>
+</html>

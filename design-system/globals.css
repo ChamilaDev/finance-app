@@ -1,0 +1,82 @@
+/* Fathom: Tailwind CSS v4 theme. Copy to src/index.css.
+   Dark warm charcoal, cream primary, mint = money in, coral = money out / over budget. Onest + Martian Mono. */
+@import url("https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Martian+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+:root {
+  --bg: #12110f; --bg-2: #191816; --card: #1f1e1b; --card-2: #272522; --line: #2f2d29; --line-2: #3d3a35;
+  --tx: #f1ece2; --tx-2: #bdb6a8; --tx-3: #8c8578; --tx-4: #5f5a51; --on-cream: #1a1814;
+  --cream: #efe6d2; --cream-h: #fff6e2;
+  --mint: #7fd4a4; --mint-soft: rgb(127 212 164 / .12);
+  --coral: #ff8a6b; --coral-soft: rgb(255 138 107 / .12);
+  --sun: #f2c46b; --sun-soft: rgb(242 196 107 / .13);
+  --sky: #86b7ff; --sky-soft: rgb(134 183 255 / .12);
+  --lilac: #c3a6ff; --lilac-soft: rgb(195 166 255 / .12);
+  --pink: #f29ccf; --pink-soft: rgb(242 156 207 / .14);
+  --pop: 0 30px 60px -20px rgb(0 0 0 / .7);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, monospace;
+
+  --color-bg: var(--bg); --color-bg-2: var(--bg-2); --color-card: var(--card); --color-card-2: var(--card-2);
+  --color-line: var(--line); --color-line-2: var(--line-2);
+  --color-tx: var(--tx); --color-tx-2: var(--tx-2); --color-tx-3: var(--tx-3); --color-tx-4: var(--tx-4); --color-on-cream: var(--on-cream);
+  --color-cream: var(--cream); --color-cream-h: var(--cream-h);
+  --color-mint: var(--mint); --color-mint-soft: var(--mint-soft); --color-coral: var(--coral); --color-coral-soft: var(--coral-soft);
+  --color-sun: var(--sun); --color-sun-soft: var(--sun-soft); --color-sky: var(--sky); --color-sky-soft: var(--sky-soft);
+  --color-lilac: var(--lilac); --color-lilac-soft: var(--lilac-soft); --color-pink: var(--pink); --color-pink-soft: var(--pink-soft);
+  --radius-sm: 10px; --radius-md: 12px; --radius-lg: 14px; --radius-xl: 16px; --radius-2xl: 22px; --radius-3xl: 28px;
+  --shadow-pop: var(--pop);
+  --ease-fa: cubic-bezier(.2, .8, .2, 1);
+
+  --animate-up: up .55s var(--ease) both;
+  --animate-fade: fade .3s both;
+  --animate-pop: pop .35s var(--ease) both;
+  --animate-shake: shake .4s;
+  --animate-shine: shine 3.2s var(--ease) infinite 1s;
+  --animate-pulse-mint: pulse-mint 2s infinite;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-scan: scan 1.5s var(--ease) infinite alternate;
+  --animate-spin: spin .9s linear infinite;
+
+  @keyframes up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes pop { from { opacity: 0; transform: scale(.94); } }
+  @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  @keyframes shine { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(220%) skewX(-20deg); } }
+  @keyframes pulse-mint { 0% { box-shadow: 0 0 0 0 rgb(127 212 164 / .5); } 70% { box-shadow: 0 0 0 14px rgb(127 212 164 / 0); } 100% { box-shadow: 0 0 0 0 rgb(127 212 164 / 0); } }
+  @keyframes float { 50% { transform: translateY(-6px); } }
+  @keyframes scan { from { transform: translateY(0); } to { transform: translateY(86px); } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+}
+
+/* ---------- App feel ---------- */
+html, body, #root { height: 100%; margin: 0; background: var(--bg); overflow: hidden; overscroll-behavior: none; }
+body {
+  font-family: var(--font-sans); font-size: 15px; line-height: 1.45; color: var(--tx);
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+button, a, [role="button"], [role="tab"], [role="switch"], label { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+input, textarea { font-size: 16px; user-select: text; } /* 16px stops iOS zooming on focus */
+.app-frame { height: 100dvh; display: flex; flex-direction: column; position: relative; overflow: hidden; background: var(--bg); }
+.app-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.app-scroll::-webkit-scrollbar { display: none; }
+.safe-top { padding-top: max(18px, env(safe-area-inset-top)); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+
+/* ---------- Shared helpers ---------- */
+@utility num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+@utility big { font-family: var(--font-mono); font-weight: 500; letter-spacing: -.06em; line-height: 1; font-variant-numeric: tabular-nums; }
+@utility lbl { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--tx-3); }
+@utility press { transition: transform .15s, background-color .2s, opacity .2s; &:active { transform: scale(.97); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

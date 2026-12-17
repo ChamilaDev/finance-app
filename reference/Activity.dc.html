@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fathom — Activity</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fathom.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=Martian+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fa" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<div class="col" style="padding: 22px 20px 10px; gap: 14px; flex: none">
+<div class="row sp up a1"><h1 class="h1">Activity</h1><button type="button" class="icb" aria-label="Download statement"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg></button></div>
+<label class="row up a2" style="gap: 10px; height: 46px; padding: 0 14px; border-radius: 16px; background: var(--card)"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg><input value="{{q}}" onInput="{{setQ}}" placeholder="Search merchants or amounts" aria-label="Search transactions" style="flex: 1; border: 0; outline: 0; background: transparent; color: var(--tx); font: inherit; min-width: 0"></label>
+<div class="row up a3" style="gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px"><sc-for list="{{filters}}" as="f" hint-placeholder-count="6"><button type="button" class="{{f.cls}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div>
+</div>
+<div class="scr">
+<div class="col" style="padding: 4px 20px 24px; gap: 16px">
+<div class="card up a3" style="padding: 16px 18px"><div class="row sp"><div class="col"><span class="lbl">Spent in December</span><b class="num" style="font-size: 22px">$2,146.80</b></div><div class="col" style="align-items: flex-end"><span class="lbl">In</span><b class="num" style="font-size: 16px; color: var(--mint)">+$5,245.00</b></div></div>
+<div class="row" style="align-items: flex-end; gap: 10px; height: 74px; margin-top: 14px"><sc-for list="{{weeks}}" as="w" hint-placeholder-count="4"><div class="col grow" style="align-items: center; gap: 6px; height: 100%; justify-content: flex-end"><span style="width: 100%; height: {{w.h}}; border-radius: 8px; background: {{w.c}}; transform-origin: bottom; animation: fa-growy .7s both; animation-delay: {{w.d}}"></span><span class="xs t3">{{w.l}}</span></div></sc-for></div></div>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3"><div class="col">
+<div class="row sp" style="padding: 6px 0"><span class="lbl">{{g.day}}</span><span class="num xs t3">{{g.total}}</span></div>
+<sc-for list="{{g.items}}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{t.open}}" class="row" style="gap: 12px; padding: 10px 0; border: 0; background: none; width: 100%; text-align: left; cursor: pointer">
+<span class="ci" style="background: {{t.bg}}; color: {{t.fg}}">{{t.ini}}</span>
+<span class="col grow" style="min-width: 0"><b class="sm" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.name}}</b><span class="xs t3">{{t.cat}} · {{t.time}}</span></span>
+<span class="num sm" style="color: {{t.amtC}}; font-weight: 500">{{t.amt}}</span>
+</button>
+</sc-for>
+</div></sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div class="col" style="align-items: center; padding: 40px 0; gap: 6px; text-align: center"><b>Nothing found</b><span class="sm t3">Try a merchant name, or clear the filter.</span></div></sc-if>
+</div>
+</div>
+<nav class="tabs" aria-label="Main">
+<a href="Home.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10"></path></svg>Home<span class="dot"></span></a>
+<a href="Activity.dc.html" class="tab on"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>Activity<span class="dot"></span></a>
+<a href="Send.dc.html" aria-label="Send money" style="width: 52px; height: 52px; border-radius: 18px; background: var(--cream); color: #1a1814; display: grid; place-items: center; margin-top: -2px"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></a>
+<a href="Budgets.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 15.9A10 10 0 1 1 8 2.8M22 12A10 10 0 0 0 12 2v10z"></path></svg>Budgets<span class="dot"></span></a>
+<a href="Card.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM2 10h20M6 15h4"></path></svg>Card<span class="dot"></span></a>
+</nav>
+
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+<div class="scrim" onClick="{{close}}"></div>
+<div class="sheet" role="dialog" aria-label="{{sel.name}}">
+<div class="grab"></div>
+<div class="col" style="align-items: center; gap: 8px; text-align: center"><span class="ci" style="width: 60px; height: 60px; border-radius: 20px; font-size: 18px; background: {{sel.bg}}; color: {{sel.fg}}">{{sel.ini}}</span><b class="h2">{{sel.name}}</b><span class="big" style="font-size: 34px; color: {{sel.amtC}}">{{sel.amt}}</span><span class="xs t3">{{sel.when}}</span></div>
+<div class="col" style="gap: 8px; margin-top: 18px"><span class="lbl">Category</span><div class="row wr" style="gap: 6px"><sc-for list="{{cats}}" as="c" hint-placeholder-count="5"><button type="button" class="{{c.cls}}" style="height: 30px; font-size: 12.5px" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div></div>
+<div class="col" style="margin-top: 14px; border-radius: 18px; background: var(--card); padding: 4px 16px">
+<div class="row sp sm" style="padding: 12px 0; border-bottom: 1px solid var(--line)"><span class="t3">Paid with</span><span>Debit •••• 4821</span></div>
+<div class="row sp sm" style="padding: 12px 0; border-bottom: 1px solid var(--line)"><span class="t3">Status</span><span style="color: var(--mint)">Completed</span></div>
+<label class="row sp sm" style="padding: 10px 0">Count in budgets<button type="button" class="tog {{inBudCls}}" role="switch" aria-checked="{{inBudSel}}" aria-label="Count in budgets" onClick="{{toggleBud}}"></button></label>
+</div>
+<div class="row" style="gap: 8px; margin-top: 16px"><a href="Split.dc.html" class="btn btn-c grow"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M8 3H3v5M12 22v-8.3a4 4 0 0 0-1.2-2.8L3 3M21 3l-7.5 7.5"></path></svg>Split this</a><button type="button" class="btn btn-d" onClick="{{close}}">Done</button></div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const CAT = {
+  coffee: ['Eating out', '#ff8a6b', 'rgba(255,138,107,.14)'], food: ['Eating out', '#ff8a6b', 'rgba(255,138,107,.14)'], groc: ['Groceries', '#7fd4a4', 'rgba(127,212,164,.14)'],
+  trans: ['Transport', '#86b7ff', 'rgba(134,183,255,.14)'], bills: ['Bills', '#f2c46b', 'rgba(242,196,107,.14)'], shop: ['Shopping', '#c3a6ff', 'rgba(195,166,255,.14)'],
+  fun: ['Fun', '#f29ccf', 'rgba(242,156,207,.14)'], inc: ['Income', '#7fd4a4', 'rgba(127,212,164,.14)'], xfer: ['Transfer', '#bdb6a8', 'rgba(189,182,168,.12)']
+};
+const TX = [
+  ['Today', 'Kopi Corner', 'coffee', -4.80, '8:12 am', 'KC'],
+  ['Today', 'FreshMart', 'groc', -62.35, '7:40 am', 'FM'],
+  ['Today', 'Metro card top-up', 'trans', -20.00, '7:31 am', 'MT'],
+  ['Yesterday', 'Salary · Northwind Labs', 'inc', 2600.00, '9:00 am', 'NL'],
+  ['Yesterday', 'Pizza Napoli', 'food', -38.40, '8:47 pm', 'PN'],
+  ['Yesterday', 'Asel Perera', 'xfer', 45.00, '6:02 pm', 'AP'],
+  ['Sun 13 Dec', 'City Power', 'bills', -86.20, 'Direct debit', 'CP'],
+  ['Sun 13 Dec', 'Streamly', 'fun', -12.99, 'Subscription', 'ST'],
+  ['Sun 13 Dec', 'Sunday Market', 'groc', -23.10, '10:15 am', 'SM'],
+  ['Sat 12 Dec', 'Threadline', 'shop', -54.00, 'Online', 'TL'],
+  ['Sat 12 Dec', 'Ride share', 'trans', -11.40, '11:52 pm', 'RS']
+];
+const money = (n, sign) => (sign && n > 0 ? '+' : n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const PEOPLE = [['Asel', 'AP', '#86b7ff'], ['Maya', 'MS', '#c3a6ff'], ['Tharindu', 'TW', '#f2c46b'], ['Mum', 'M', '#7fd4a4'], ['Ishan', 'IR', '#ff8a6b']];
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const F = [['All', null], ['Money in', 'in'], ['Money out', 'out'], ['Eating out', 'Eating out'], ['Groceries', 'Groceries'], ['Bills', 'Bills'], ['Transport', 'Transport']];
+    const fi = st.f ?? 0;
+    const q = (st.q || '').toLowerCase();
+    const over = st.over || {};
+    const rows = TX.map((t, i) => ({ t, i, cat: over[i] || CAT[t[2]][0] })).filter(({ t, cat }) => {
+      const f = F[fi][1];
+      const okF = !f || (f === 'in' ? t[3] > 0 : f === 'out' ? t[3] < 0 : cat === f);
+      return okF && (t[1].toLowerCase().includes(q) || String(Math.abs(t[3])).includes(q));
+    });
+    const days = [];
+    rows.forEach((r) => { let g = days.find((d) => d.day === r.t[0]); if (!g) { g = { day: r.t[0], items: [], sum: 0 }; days.push(g); } g.items.push(r); g.sum += r.t[3]; });
+    const sel = st.sel != null ? TX[st.sel] : null;
+    const catColor = (name) => Object.values(CAT).find((c) => c[0] === name) || CAT.xfer;
+    const nb = st.nb || {};
+    const W = [['1–7', 1021], ['8–14', 1038.65], ['15–21', 87.15], ['22–31', 0]];
+    return {
+      q: st.q || '', setQ: (e) => this.setState({ q: e.target.value }),
+      filters: F.map(([label], i) => ({ label, cls: 'chip' + (i === fi ? ' on' : ''), pick: () => this.setState({ f: i }) })),
+      weeks: W.map(([l, v], i) => ({ l, h: Math.max(4, Math.round(v / 1038.65 * 58)) + 'px', c: i === 2 ? 'var(--cream)' : v ? 'var(--card-2)' : 'var(--line)', d: (i * 0.08).toFixed(2) + 's' })),
+      groups: days.map((g) => ({ day: g.day, total: money(g.sum, true), items: g.items.map(({ t, i, cat }) => { const cc = catColor(cat); return { name: t[1], ini: t[5], cat, time: t[4], bg: cc[2], fg: cc[1], amt: money(t[3], true), amtC: t[3] > 0 ? 'var(--mint)' : 'var(--tx)', open: () => this.setState({ sel: i }) }; }) })),
+      empty: rows.length === 0,
+      open: !!sel, close: () => this.setState({ sel: null }),
+      sel: sel ? (() => { const cat = over[st.sel] || CAT[sel[2]][0]; const cc = catColor(cat); return { name: sel[1], ini: sel[5], bg: cc[2], fg: cc[1], amt: money(sel[3], true), amtC: sel[3] > 0 ? 'var(--mint)' : 'var(--tx)', when: sel[0] + ' · ' + sel[4] }; })() : { name: '', ini: '', bg: '', fg: '', amt: '', amtC: '', when: '' },
+      cats: ['Eating out', 'Groceries', 'Transport', 'Bills', 'Shopping', 'Fun'].map((label) => ({ label, cls: 'chip' + (sel && (over[st.sel] || CAT[sel[2]][0]) === label ? ' on' : ''), pick: () => this.setState({ over: { ...over, [st.sel]: label } }) })),
+      inBudCls: nb[st.sel] ? '' : 'on', inBudSel: nb[st.sel] ? 'false' : 'true', toggleBud: () => this.setState({ nb: { ...nb, [st.sel]: !nb[st.sel] } })
+    };
+  }
+}
+
+</script>
+</body>
+</html>

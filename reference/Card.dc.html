@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fathom — Card</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fathom.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=Martian+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fa" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<div class="scr">
+<div class="col" style="padding: 22px 20px 24px; gap: 18px">
+<div class="row sp up a1"><h1 class="h1">Card</h1><div class="seg" style="width: 190px"><sc-for list="{{kinds}}" as="k" hint-placeholder-count="2"><button type="button" class="{{k.cls}}" onClick="{{k.pick}}">{{k.label}}</button></sc-for></div></div>
+<div class="up a2" style="perspective: 1200px">
+<button type="button" onClick="{{flip}}" aria-label="Turn card over" style="display: block; width: 100%; aspect-ratio: 1.586 / 1; position: relative; border: 0; padding: 0; background: none; cursor: pointer; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.8,.2,1); transform: {{flipT}}">
+<span style="position: absolute; inset: 0; border-radius: 22px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: {{cardBg}}; color: {{cardFg}}; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 22px; text-align: left; box-shadow: 0 24px 40px -18px rgba(0,0,0,.8)">
+<svg viewBox="0 0 350 220" width="100%" height="100%" aria-hidden="true" style="position: absolute; inset: 0; opacity: .22"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M-10 150c40-30 80-30 120 0s80 30 120 0 80-30 120 0"></path><path d="M-10 170c40-30 80-30 120 0s80 30 120 0 80-30 120 0"></path><path d="M-10 190c40-30 80-30 120 0s80 30 120 0 80-30 120 0"></path><path d="M-10 210c40-30 80-30 120 0s80 30 120 0 80-30 120 0"></path></g></svg>
+<span style="position: absolute; top: 0; bottom: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent); animation: fa-shine 3.5s 1s ease-in-out infinite"></span>
+<span class="row sp" style="position: relative"><b style="font-size: 17px; letter-spacing: -.03em">Fathom</b><span class="lbl" style="color: inherit; opacity: .7">{{kindLabel}}</span></span>
+<span style="position: relative; width: 42px; height: 32px; border-radius: 7px; background: linear-gradient(135deg, #d9c08a, #a88b4f); opacity: {{chipOp}}"></span>
+<span class="row sp" style="position: relative; align-items: flex-end"><span class="col" style="gap: 4px"><span class="num" style="font-size: 17px; letter-spacing: .06em">•••• •••• •••• {{last4}}</span><span class="xs" style="opacity: .75">NIMALI FERNANDO · 09/29</span></span><svg width="44" height="28" viewBox="0 0 44 28" aria-hidden="true"><circle cx="15" cy="14" r="12" fill="currentColor" opacity=".55"></circle><circle cx="29" cy="14" r="12" fill="currentColor" opacity=".3"></circle></svg></span>
+</span>
+<span style="position: absolute; inset: 0; border-radius: 22px; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(180deg); background: var(--card-2); display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 20px 22px; text-align: left">
+<span class="col"><span class="lbl">Card number</span><span class="num" style="font-size: 18px; margin-top: 4px">{{fullNum}}</span></span>
+<span class="row" style="gap: 28px"><span class="col"><span class="lbl">Expires</span><span class="num">09/29</span></span><span class="col"><span class="lbl">CVC</span><span class="num">{{cvc}}</span></span></span>
+<span class="xs t3">{{backNote}}</span>
+</span>
+<sc-if value="{{frozen}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; border-radius: 22px; background: rgba(200,225,255,.18); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; color: #e6f0ff; animation: fa-fade .4s both; z-index: 2"><span class="col" style="align-items: center; gap: 6px"><svg class="i s34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1L19.1 4.9M9 4l3 3 3-3M9 20l3-3 3 3M4 9l3 3-3 3M20 9l-3 3 3 3"></path></svg><b>Frozen</b></span></span></sc-if>
+</button>
+</div>
+<div class="row up a3" style="gap: 10px">
+<button type="button" class="btn btn-d grow" onClick="{{reveal}}"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path></svg>{{revealLabel}}</button>
+<button type="button" class="btn grow {{freezeBtn}}" onClick="{{toggleFreeze}}"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1L19.1 4.9M9 4l3 3 3-3M9 20l3-3 3 3M4 9l3 3-3 3M20 9l-3 3 3 3"></path></svg>{{freezeLabel}}</button>
+</div>
+<div class="card up a4" style="padding: 16px 18px">
+<div class="row sp"><span class="lbl">Daily spending limit</span><b class="num">{{limit}}</b></div>
+<input type="range" min="100" max="2000" step="50" value="{{limitV}}" onInput="{{setLimit}}" aria-label="Daily spending limit" style="width: 100%; margin-top: 12px; accent-color: #efe6d2">
+<div class="row sp xs t3"><span>$100</span><span>{{usedToday}} used today</span><span>$2,000</span></div>
+</div>
+<div class="card up a5" style="padding: 4px 18px">
+<sc-for list="{{ctrls}}" as="c" hint-placeholder-count="3"><div class="row" style="gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line)"><span class="ci" style="width: 36px; height: 36px; border-radius: 12px; background: var(--card-2); color: var(--tx-2)">{{c.mark}}</span><span class="col grow"><b class="sm">{{c.t}}</b><span class="xs t3">{{c.d}}</span></span><button type="button" class="tog {{c.cls}}" role="switch" aria-checked="{{c.sel}}" aria-label="{{c.t}}" onClick="{{c.toggle}}"></button></div></sc-for>
+<button type="button" class="row" style="gap: 12px; padding: 13px 0; width: 100%; border: 0; background: none; text-align: left; cursor: pointer; border-bottom: 1px solid var(--line)"><span class="ci" style="width: 36px; height: 36px; border-radius: 12px; background: var(--card-2); color: var(--tx-2)"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"></path></svg></span><b class="sm grow">Change PIN</b><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<button type="button" class="row" style="gap: 12px; padding: 13px 0; width: 100%; border: 0; background: none; text-align: left; cursor: pointer"><span class="ci" style="width: 36px; height: 36px; border-radius: 12px; background: var(--card-2); color: var(--tx-2)"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"></path></svg></span><b class="sm grow">Report lost or replace</b><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+</div>
+<nav class="tabs" aria-label="Main">
+<a href="Home.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10"></path></svg>Home<span class="dot"></span></a>
+<a href="Activity.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>Activity<span class="dot"></span></a>
+<a href="Send.dc.html" aria-label="Send money" style="width: 52px; height: 52px; border-radius: 18px; background: var(--cream); color: #1a1814; display: grid; place-items: center; margin-top: -2px"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></a>
+<a href="Budgets.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 15.9A10 10 0 1 1 8 2.8M22 12A10 10 0 0 0 12 2v10z"></path></svg>Budgets<span class="dot"></span></a>
+<a href="Card.dc.html" class="tab on"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM2 10h20M6 15h4"></path></svg>Card<span class="dot"></span></a>
+</nav>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>{{toast}}</div></sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._r); }
+  renderVals() {
+    const st = this.state || {};
+    const k = st.k ?? 0;
+    const fz = st.fz || {};
+    const frozen = !!fz[k];
+    const shown = !!st.shown;
+    const lim = st.lim ?? 800;
+    const C = [['Online payments', 'Shops and subscriptions on the web', 'WEB', true], ['Contactless', 'Tap to pay up to $100', 'TAP', true], ['Cash withdrawals', 'ATMs, worldwide', 'ATM', false]];
+    const cs = st.cs || {};
+    const toast = (t) => { this.setState({ toast: t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2000); };
+    const nums = ['4821', '7350'];
+    return {
+      kinds: ['Physical', 'Virtual'].map((label, i) => ({ label, cls: i === k ? 'on' : '', pick: () => this.setState({ k: i, flip: false, shown: false }) })),
+      kindLabel: k ? 'Virtual · Online only' : 'Debit', cardBg: k ? '#efe6d2' : '#2a2724', cardFg: k ? '#1a1814' : '#efe6d2', chipOp: k ? 0 : 1, last4: nums[k],
+      flipT: st.flip ? 'rotateY(180deg)' : 'rotateY(0deg)', flip: () => this.setState({ flip: !st.flip }),
+      fullNum: shown ? (k ? '5304 1188 2207 7350' : '4532 9015 6620 4821') : '•••• •••• •••• ' + nums[k], cvc: shown ? (k ? '318' : '602') : '•••', backNote: shown ? 'Hidden again in 30 seconds' : 'Tap “Show details” to see the full number',
+      revealLabel: shown ? 'Hide details' : 'Show details', reveal: () => { const s = !shown; this.setState({ shown: s, flip: s }); clearTimeout(this._r); if (s) this._r = setTimeout(() => this.setState({ shown: false, flip: false }), 30000); },
+      frozen, freezeLabel: frozen ? 'Unfreeze' : 'Freeze', freezeBtn: frozen ? 'btn-c' : 'btn-d', toggleFreeze: () => { this.setState({ fz: { ...fz, [k]: !frozen } }); toast(frozen ? 'Card is active again' : 'Card frozen. No payments will go through.'); },
+      limit: '$' + lim.toLocaleString('en-US') + ' a day', limitV: lim, setLimit: (e) => this.setState({ lim: +e.target.value }), usedToday: '$87.15',
+      ctrls: C.map(([t, d, mark, def], i) => { const on = cs[i] ?? def; return { t, d, mark, cls: on ? 'on' : '', sel: on ? 'true' : 'false', toggle: () => this.setState({ cs: { ...cs, [i]: !on } }) }; }),
+      toast: st.toast || ''
+    };
+  }
+}
+
+</script>
+</body>
+</html>

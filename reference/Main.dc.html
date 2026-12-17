@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fathom — Welcome</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fathom.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=Martian+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fa" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<div class="col" style="flex: 1; padding: 28px 22px 30px; position: relative">
+<div class="row sp up a1"><span class="row" style="gap: 9px; font-weight: 700; font-size: 19px; letter-spacing: -.03em"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="9" fill="#efe6d2"></rect><path d="M6 10c2.7-2 5.3-2 8 0s5.3 2 8 0" fill="none" stroke="#1a1814" stroke-width="2" stroke-linecap="round"></path><path d="M14 13v8" stroke="#1a1814" stroke-width="2" stroke-linecap="round"></path><circle cx="14" cy="21" r="2.2" fill="#ff8a6b"></circle></svg>Fathom</span>
+<span class="lbl">Demo</span></div>
+<div style="position: relative; height: 330px; margin-top: 14px" aria-hidden="true">
+<div style="position: absolute; left: 6px; top: 10px; width: 236px; transform: rotate(-4deg)"><div class="card up" style="padding: 16px; animation: fa-up .7s .1s var(--ease) forwards, fa-float 6s 1s ease-in-out infinite"><span class="lbl">Total balance</span><div class="big" style="font-size: 30px; margin-top: 8px">$18,038<span style="color: var(--tx-3); font-size: 20px">.55</span></div><div class="row xs" style="gap: 6px; margin-top: 10px; color: var(--mint)"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>$2,600 in this week</div></div></div>
+<div style="position: absolute; right: 4px; top: 100px; width: 170px; transform: rotate(5deg)"><div class="card up" style="padding: 14px; animation: fa-up .7s .25s var(--ease) forwards, fa-float 7s 1.4s ease-in-out infinite; background: var(--card-2)"><svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="29" fill="none" stroke="#3d3a35" stroke-width="9"></circle><circle cx="36" cy="36" r="29" fill="none" stroke="#7fd4a4" stroke-width="9" stroke-linecap="round" stroke-dasharray="162 183" transform="rotate(-90 36 36)" style="--c: 183; stroke-dashoffset: 0; animation: fa-ring 1.4s .6s var(--ease) both"></circle></svg><b class="sm" style="display: block; margin-top: 8px">89% of budget</b><span class="xs t3">16 days left</span></div></div>
+<div style="position: absolute; left: 34px; bottom: 4px; width: 250px; transform: rotate(-1deg)"><div class="card up" style="padding: 14px 16px; animation: fa-up .7s .4s var(--ease) forwards, fa-float 6.5s 1.8s ease-in-out infinite"><div class="row sp"><b class="sm">Japan, April</b><span class="num xs t2">62%</span></div><div class="bar" style="margin-top: 10px"><span style="width: 62%; background: var(--sun)"></span></div><span class="xs t3" style="display: block; margin-top: 8px">$2,480 of $4,000 saved</span></div></div>
+</div>
+<h1 class="up a4" style="font-size: 36px; line-height: 1.05; font-weight: 700; letter-spacing: -.04em; margin-top: 22px">Know where every dollar goes, <span style="color: var(--cream); font-weight: 400; font-style: italic">before it goes.</span></h1>
+<p class="t2 up a5" style="margin-top: 10px">Budgets that update as you spend, bills split in two taps, and savings that grow on their own.</p>
+<span class="grow"></span>
+<div class="col up a6" style="gap: 10px">
+<button type="button" class="btn btn-c" onClick="{{scan}}" style="width: 100%"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H5a2 2 0 0 0-2 2v2M17 3h2a2 2 0 0 1 2 2v2M7 21H5a2 2 0 0 1-2-2v-2M17 21h2a2 2 0 0 0 2-2v-2M9 9v1M15 9v1M12 9v4h-1M9 16c1.7 1.3 4.3 1.3 6 0"></path></svg>Sign in with Face ID</button>
+<a href="Home.dc.html" class="btn btn-d" style="width: 100%">Try the demo account</a>
+<button type="button" class="btn sm" style="background: transparent; color: var(--tx-3); align-self: center">Use passcode instead</button>
+</div>
+</div>
+<sc-if value="{{scanning}}" hint-placeholder-val="{{ false }}">
+<div class="scrim" style="background: rgba(10,9,8,.88)"></div>
+<div class="col" style="position: absolute; inset: 0; z-index: 42; align-items: center; justify-content: center; gap: 22px">
+<div style="position: relative; width: 150px; height: 150px; animation: fa-pop .3s both">
+<svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true"><g fill="none" stroke="{{scanCol}}" stroke-width="5" stroke-linecap="round" style="transition: stroke .3s"><path d="M10 45V22a12 12 0 0 1 12-12h23M105 10h23a12 12 0 0 1 12 12v23M140 105v23a12 12 0 0 1-12 12h-23M45 140H22a12 12 0 0 1-12-12v-23"></path></g>
+<sc-if value="{{scanBusy}}" hint-placeholder-val="{{ true }}"><g fill="none" stroke="#efe6d2" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M58 58v6M92 58v6M75 58v20h-5M60 96c9 7 21 7 30 0"></path></g><rect x="24" y="30" width="102" height="3" rx="1.5" fill="#7fd4a4" opacity=".8" style="animation: fa-scan 1.1s ease-in-out infinite alternate"></rect></sc-if>
+<sc-if value="{{scanDone}}" hint-placeholder-val="{{ false }}"><path d="M48 77l18 18 36-40" fill="none" stroke="#7fd4a4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray: 90; stroke-dashoffset: 90; animation: fa-draw .5s var(--ease) forwards"></path></sc-if>
+</svg></div>
+<b class="h2" role="status">{{scanText}}</b>
+<sc-if value="{{scanDone}}" hint-placeholder-val="{{ false }}"><a href="Home.dc.html" class="btn btn-c" style="animation: fa-up .4s both; min-width: 200px">Continue</a></sc-if>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const st = this.state || {};
+    const ph = st.ph || 'idle';
+    return {
+      scanning: ph !== 'idle', scanBusy: ph === 'scan', scanDone: ph === 'done',
+      scanCol: ph === 'done' ? '#7fd4a4' : '#efe6d2', scanText: ph === 'done' ? 'Welcome back, Nimali' : 'Looking for your face…',
+      scan: () => { this.setState({ ph: 'scan' }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ ph: 'done' }), 1500); }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

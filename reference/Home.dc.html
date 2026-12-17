@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fathom — Home</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fathom.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=Martian+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fa" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<div class="scr">
+<div class="col" style="padding: 22px 20px 24px; gap: 20px">
+<div class="row sp up a1"><div class="row" style="gap: 10px"><span style="width: 38px; height: 38px; border-radius: 13px; background: var(--card-2); display: grid; place-items: center; font-weight: 700; font-size: 13px">NF</span><div class="col" style="line-height: 1.25"><span class="xs t3">Tuesday, 15 December</span><b>Good morning, Nimali</b></div></div><button type="button" class="icb" aria-label="Notifications" style="position: relative"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg><span style="position: absolute; top: 9px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--coral)"></span></button></div>
+
+<div class="col up a2" style="gap: 10px">
+<div class="row sp"><span class="lbl">{{balLabel}}</span><button type="button" class="row xs t3" style="gap: 6px; border: 0; background: none; cursor: pointer" onClick="{{toggleHide}}" aria-pressed="{{hideSel}}"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path></svg>{{hideLabel}}</button></div>
+<div class="big" style="font-size: 46px" aria-live="polite">{{balWhole}}<span style="color: var(--tx-3); font-size: 28px">{{balCents}}</span></div>
+<div class="row xs" style="gap: 8px"><span class="row" style="gap: 4px; color: var(--mint); font-weight: 600"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>{{delta}}</span><span class="t3">vs last month</span></div>
+<svg viewBox="0 0 350 70" width="100%" height="70" role="img" aria-label="Balance over the last 30 days, rising" style="margin-top: 2px"><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd4a4" stop-opacity=".25"></stop><stop offset="1" stop-color="#7fd4a4" stop-opacity="0"></stop></linearGradient></defs><path d="{{spark}} L350 70 L0 70 Z" fill="url(#fg)" style="animation: fa-fade 1s .6s both"></path><path d="{{spark}}" fill="none" stroke="#7fd4a4" stroke-width="2.2" stroke-linejoin="round" style="stroke-dasharray: 600; stroke-dashoffset: 600; animation: fa-draw 1.6s .2s var(--ease) forwards"></path><circle cx="350" cy="{{lastY}}" r="4" fill="#7fd4a4"></circle></svg>
+<div class="row" style="gap: 6px; overflow-x: auto; scrollbar-width: none"><sc-for list="{{accts}}" as="a" hint-placeholder-count="4"><button type="button" class="{{a.cls}}" onClick="{{a.pick}}">{{a.label}}</button></sc-for></div>
+</div>
+
+<div class="up a3" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<a href="Send.dc.html" class="col" style="align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600"><span style="width: 56px; height: 56px; border-radius: 20px; background: var(--cream); color: #1a1814; display: grid; place-items: center"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></span>Send</a>
+<a href="Send.dc.html" class="col" style="align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600"><span style="width: 56px; height: 56px; border-radius: 20px; background: var(--card); display: grid; place-items: center"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg></span>Request</a>
+<a href="Split.dc.html" class="col" style="align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600"><span style="width: 56px; height: 56px; border-radius: 20px; background: var(--card); display: grid; place-items: center"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M8 3H3v5M12 22v-8.3a4 4 0 0 0-1.2-2.8L3 3M21 3l-7.5 7.5"></path></svg></span>Split</a>
+<a href="Goals.dc.html" class="col" style="align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600"><span style="width: 56px; height: 56px; border-radius: 20px; background: var(--card); display: grid; place-items: center"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9.5c.9.4 2 1.2 2 2.5M5 11a7 6 0 0 1 12-3h1.5v3l1.5 1.5V15h-2a7 6 0 0 1-3 3v2h-3v-1.5a8 8 0 0 1-2 0V20H6v-2.5A6 5.5 0 0 1 5 11zM9 10h.01"></path></svg></span>Goals</a>
+</div>
+
+<a href="Budgets.dc.html" class="card up a4 row" style="padding: 18px; gap: 16px">
+<svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="35" fill="none" stroke="#2f2d29" stroke-width="10"></circle><circle cx="43" cy="43" r="35" fill="none" stroke="#efe6d2" stroke-width="10" stroke-linecap="round" stroke-dasharray="197 220" transform="rotate(-90 43 43)" style="--c: 220; animation: fa-ring 1.4s .4s var(--ease) both"></circle><text x="43" y="48" text-anchor="middle" font-family="Martian Mono" font-size="15" font-weight="500" fill="#f1ece2">89%</text></svg>
+<div class="col grow" style="gap: 3px"><span class="lbl">December so far</span><b class="num" style="font-size: 20px">$2,146.80</b><span class="xs t3">of $2,400 budget · 16 days left</span><span class="row xs" style="gap: 6px; margin-top: 6px; color: var(--mint); font-weight: 600">Safe to spend today: <span class="num">$15.82</span></span></div>
+<svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+
+<sc-if value="{{showTip}}" hint-placeholder-val="{{ true }}"><div class="up a5" style="border-radius: 22px; padding: 16px 18px; background: var(--coral-soft); border: 1px solid rgba(255,138,107,.25); display: flex; gap: 12px; align-items: flex-start">
+<span style="width: 34px; height: 34px; border-radius: 12px; background: rgba(255,138,107,.18); color: var(--coral); display: grid; place-items: center; flex: none"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"></path></svg></span>
+<div class="col grow" style="gap: 4px"><b class="sm">Eating out is $36 over</b><span class="xs t2" style="line-height: 1.5">You’ve spent $286 of $250. Cooking twice this week would bring you back under.</span><a href="Budgets.dc.html" class="xs" style="color: var(--coral); font-weight: 700; margin-top: 2px">See budget</a></div>
+<button type="button" class="icb" style="width: 30px; height: 30px; background: transparent" aria-label="Dismiss" onClick="{{hideTip}}"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button>
+</div></sc-if>
+
+<div class="col up a6">
+<div class="row sp" style="margin-bottom: 4px"><b class="h2">Recent</b><a href="Activity.dc.html" class="xs t3" style="font-weight: 600">See all</a></div>
+<sc-for list="{{recent}}" as="t" hint-placeholder-count="5"><button type="button" onClick="{{t.open}}" class="row" style="gap: 12px; padding: 10px 0; border: 0; background: none; width: 100%; text-align: left; cursor: pointer">
+<span class="ci" style="background: {{t.bg}}; color: {{t.fg}}">{{t.ini}}</span>
+<span class="col grow" style="min-width: 0"><b class="sm" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.name}}</b><span class="xs t3">{{t.cat}} · {{t.time}}</span></span>
+<span class="num sm" style="color: {{t.amtC}}; font-weight: 500">{{t.amt}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+<nav class="tabs" aria-label="Main">
+<a href="Home.dc.html" class="tab on"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10"></path></svg>Home<span class="dot"></span></a>
+<a href="Activity.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>Activity<span class="dot"></span></a>
+<a href="Send.dc.html" aria-label="Send money" style="width: 52px; height: 52px; border-radius: 18px; background: var(--cream); color: #1a1814; display: grid; place-items: center; margin-top: -2px"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></a>
+<a href="Budgets.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 15.9A10 10 0 1 1 8 2.8M22 12A10 10 0 0 0 12 2v10z"></path></svg>Budgets<span class="dot"></span></a>
+<a href="Card.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM2 10h20M6 15h4"></path></svg>Card<span class="dot"></span></a>
+</nav>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const CAT = {
+  coffee: ['Eating out', '#ff8a6b', 'rgba(255,138,107,.14)'], food: ['Eating out', '#ff8a6b', 'rgba(255,138,107,.14)'], groc: ['Groceries', '#7fd4a4', 'rgba(127,212,164,.14)'],
+  trans: ['Transport', '#86b7ff', 'rgba(134,183,255,.14)'], bills: ['Bills', '#f2c46b', 'rgba(242,196,107,.14)'], shop: ['Shopping', '#c3a6ff', 'rgba(195,166,255,.14)'],
+  fun: ['Fun', '#f29ccf', 'rgba(242,156,207,.14)'], inc: ['Income', '#7fd4a4', 'rgba(127,212,164,.14)'], xfer: ['Transfer', '#bdb6a8', 'rgba(189,182,168,.12)']
+};
+const TX = [
+  ['Today', 'Kopi Corner', 'coffee', -4.80, '8:12 am', 'KC'],
+  ['Today', 'FreshMart', 'groc', -62.35, '7:40 am', 'FM'],
+  ['Today', 'Metro card top-up', 'trans', -20.00, '7:31 am', 'MT'],
+  ['Yesterday', 'Salary · Northwind Labs', 'inc', 2600.00, '9:00 am', 'NL'],
+  ['Yesterday', 'Pizza Napoli', 'food', -38.40, '8:47 pm', 'PN'],
+  ['Yesterday', 'Asel Perera', 'xfer', 45.00, '6:02 pm', 'AP'],
+  ['Sun 13 Dec', 'City Power', 'bills', -86.20, 'Direct debit', 'CP'],
+  ['Sun 13 Dec', 'Streamly', 'fun', -12.99, 'Subscription', 'ST'],
+  ['Sun 13 Dec', 'Sunday Market', 'groc', -23.10, '10:15 am', 'SM'],
+  ['Sat 12 Dec', 'Threadline', 'shop', -54.00, 'Online', 'TL'],
+  ['Sat 12 Dec', 'Ride share', 'trans', -11.40, '11:52 pm', 'RS']
+];
+const money = (n, sign) => (sign && n > 0 ? '+' : n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const PEOPLE = [['Asel', 'AP', '#86b7ff'], ['Maya', 'MS', '#c3a6ff'], ['Tharindu', 'TW', '#f2c46b'], ['Mum', 'M', '#7fd4a4'], ['Ishan', 'IR', '#ff8a6b']];
+class Component extends DCLogic {
+  componentDidMount() { const t0 = Date.now(); this._t = setInterval(() => { const p = Math.min(1, (Date.now() - t0) / 900); this.setState({ p }); if (p >= 1) clearInterval(this._t); }, 30); }
+  componentWillUnmount() { clearInterval(this._t); }
+  renderVals() {
+    const st = this.state || {};
+    const A = [['All accounts', 18038.55, '+$1,214.30'], ['Everyday', 4182.40, '+$842.10'], ['Savings', 12650.00, '+$300.00'], ['Joint · with Asel', 1206.15, '+$72.20']];
+    const ai = st.a ?? 0;
+    const p = st.p ?? 1;
+    const ease = 1 - Math.pow(1 - p, 3);
+    const v = A[ai][1] * ease;
+    const hide = !!st.hide;
+    const s = v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const pts = [52, 50, 54, 49, 47, 51, 45, 44, 46, 40, 42, 38, 41, 36, 33, 37, 32, 30, 34, 29, 26, 30, 24, 22, 25, 18, 20, 15, 17, 12];
+    const shift = [0, 6, -4, 10][ai];
+    const spark = 'M' + pts.map((y, i) => (i * 350 / 29).toFixed(1) + ' ' + Math.max(4, y + shift)).join(' L');
+    return {
+      balLabel: A[ai][0], balWhole: hide ? '$•,•••' : '$' + s.split('.')[0], balCents: hide ? '' : '.' + s.split('.')[1], delta: A[ai][2],
+      hideLabel: hide ? 'Show' : 'Hide', hideSel: hide ? 'true' : 'false', toggleHide: () => this.setState({ hide: !hide }),
+      spark, lastY: Math.max(4, pts[29] + shift),
+      accts: A.map(([label], i) => ({ label: label.split(' ·')[0], cls: 'chip' + (i === ai ? ' on' : ''), pick: () => { this.setState({ a: i, p: 0 }); const t0 = Date.now(); clearInterval(this._t); this._t = setInterval(() => { const q = Math.min(1, (Date.now() - t0) / 600); this.setState({ p: q }); if (q >= 1) clearInterval(this._t); }, 30); } })),
+      showTip: !st.tipOff, hideTip: () => this.setState({ tipOff: true }),
+      recent: TX.slice(0, 5).map(([day, name, c, amt, time, ini]) => ({ name, ini, cat: CAT[c][0], time: day === 'Today' ? time : day, bg: CAT[c][2], fg: CAT[c][1], amt: hide ? '••••' : money(amt, true), amtC: amt > 0 ? 'var(--mint)' : 'var(--tx)', open: () => {} }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>
