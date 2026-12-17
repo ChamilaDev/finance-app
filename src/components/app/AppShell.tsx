@@ -1,4 +1,5 @@
 import { AnimatePresence } from 'motion/react'
+import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { AppFrame } from '@/components/app/AppFrame'
 import { FadeLayout } from '@/components/app/FadeLayout'
@@ -6,6 +7,7 @@ import { PushLayout } from '@/components/app/PushLayout'
 import { isPushed, isTab } from '@/components/app/screens'
 import { TabLayout } from '@/components/app/TabLayout'
 import { Toast } from '@/components/ui/Toast'
+import { reportScreen } from '@/lib/preview'
 import { usePrevious } from '@/lib/use-previous'
 import { Activity } from '@/pages/Activity'
 import { Budgets } from '@/pages/Budgets'
@@ -23,6 +25,8 @@ export function AppShell() {
   const { pathname } = location
   const previous = usePrevious(pathname)
   const over = isPushed(pathname) || (previous !== undefined && isPushed(previous))
+
+  useEffect(() => reportScreen(pathname), [pathname])
 
   return (
     <AppFrame toast={<Toast aboveTabs={isTab(pathname)} />}>
