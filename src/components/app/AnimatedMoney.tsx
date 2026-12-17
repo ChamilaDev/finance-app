@@ -4,12 +4,12 @@ import { COUNT_UPDATE_MS, easeOutCubic } from '@/lib/motion'
 import { money } from '@/lib/utils'
 
 /** An amount that counts from its old value to the new one when it changes. */
-export function AnimatedMoney({ value }: { value: number }) {
+export function AnimatedMoney({ value, format = money }: { value: number; format?: (value: number) => string }) {
   const shown = useAnimatedNumber(value)
   return (
     <>
-      <span aria-hidden="true">{money(shown)}</span>
-      <span className="sr-only">{money(value)}</span>
+      <span aria-hidden="true">{format(shown)}</span>
+      <span className="sr-only">{format(value)}</span>
     </>
   )
 }

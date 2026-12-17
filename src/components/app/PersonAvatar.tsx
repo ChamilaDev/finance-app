@@ -1,8 +1,14 @@
 import type { Person } from '@/data/demo'
 import { cn } from '@/lib/utils'
 
+interface PersonAvatarProps {
+  person: Pick<Person, 'initials' | 'color'>
+  size?: number
+  className?: string
+}
+
 /** A person: round and solid, where shops and categories are soft square tiles. Decorative, next to the name. */
-export function PersonAvatar({ person, size = 42, className }: { person: Person; size?: number; className?: string }) {
+export function PersonAvatar({ person, size = 42, className }: PersonAvatarProps) {
   return (
     <span
       aria-hidden="true"
