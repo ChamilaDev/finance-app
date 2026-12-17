@@ -1,4 +1,4 @@
-import { Download, Search, X } from 'lucide-react'
+import { Download } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -7,6 +7,7 @@ import { TxSheet } from '@/components/app/TxSheet'
 import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
 import { IconButton } from '@/components/ui/IconButton'
+import { SearchField } from '@/components/ui/SearchField'
 import { Sheet } from '@/components/ui/Sheet'
 import { CATEGORIES, MONTH, type Transaction, WEEKS } from '@/data/demo'
 import { ease, rise, stagger } from '@/lib/motion'
@@ -62,25 +63,12 @@ export function Activity() {
           </motion.div>
 
           <motion.div variants={rise}>
-            <label className="flex h-[46px] items-center gap-2.5 rounded-xl bg-card px-3.5 focus-within:shadow-[inset_0_0_0_1.5px_var(--cream)]">
-              <Search size={18} strokeWidth={1.7} aria-hidden="true" className="flex-none" />
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search merchants or amounts"
-                aria-label="Search transactions"
-                autoComplete="off"
-                enterKeyHint="search"
-                className="min-w-0 flex-1 appearance-none bg-transparent placeholder:text-tx-3 [&::-webkit-search-cancel-button]:hidden"
-                style={{ outline: 'none' }}
-              />
-              {query && (
-                <IconButton aria-label="Clear search" onClick={() => setQuery('')} className="-mr-1.5 size-7 bg-transparent">
-                  <X size={14} strokeWidth={1.7} aria-hidden="true" />
-                </IconButton>
-              )}
-            </label>
+            <SearchField
+              label="Search transactions"
+              placeholder="Search merchants or amounts"
+              value={query}
+              onChange={setQuery}
+            />
           </motion.div>
 
           {/* The extra padding leaves room for the chips' 44px touch area, which a scrolling row would cut off */}

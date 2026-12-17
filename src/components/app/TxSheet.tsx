@@ -1,8 +1,8 @@
 import { Split } from 'lucide-react'
-import type { ReactNode } from 'react'
 import { Avatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
 import { Chip } from '@/components/ui/Chip'
+import { DetailRow } from '@/components/ui/DetailRow'
 import { Switch } from '@/components/ui/Switch'
 import { BUDGETS, CARDS, CATEGORIES, type Transaction } from '@/data/demo'
 import { cn, money } from '@/lib/utils'
@@ -50,7 +50,7 @@ export function TxSheet({ tx, onSplit, onClose }: TxSheetProps) {
       )}
 
       <div className="mt-4 divide-y divide-line rounded-[18px] bg-card px-4 py-1 text-[13.5px]">
-        <Row label={moneyIn ? 'Paid into' : 'Paid with'}>
+        <DetailRow label={moneyIn ? 'Paid into' : 'Paid with'}>
           {fromAccount ? (
             'Everyday'
           ) : (
@@ -58,11 +58,11 @@ export function TxSheet({ tx, onSplit, onClose }: TxSheetProps) {
               {CARDS[0].kind} <span className="num">•••• {CARDS[0].last4}</span>
             </>
           )}
-        </Row>
-        {tx.note && <Row label="Note">{tx.note}</Row>}
-        <Row label="Status">
+        </DetailRow>
+        {tx.note && <DetailRow label="Note">{tx.note}</DetailRow>}
+        <DetailRow label="Status">
           <span className="text-mint">Completed</span>
-        </Row>
+        </DetailRow>
         {!moneyIn && (
           <div className="flex items-center justify-between gap-3 py-2.5">
             <span className="flex flex-col">
@@ -91,14 +91,5 @@ export function TxSheet({ tx, onSplit, onClose }: TxSheetProps) {
         </Button>
       </div>
     </>
-  )
-}
-
-function Row({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="flex justify-between gap-4 py-3">
-      <span className="text-tx-3">{label}</span>
-      <span className="text-right">{children}</span>
-    </div>
   )
 }

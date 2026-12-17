@@ -68,6 +68,9 @@ export const useMoney = createSessionStore<MoneyState>('money', (set) => ({
     set((s) => ({ limits: { ...s.limits, [category]: Math.max(LIMIT_STEP, limit) } })),
 }))
 
+/** Sums are done in whole cents, so they stay exact. */
+const cents = (n: number) => Math.round(n * 100)
+
 /** Every transaction with the user's categories, newest first, starting with transfers sent in this session. */
 export const useTransactions = (): (Transaction & { note?: string })[] => {
   const sent = useMoney((s) => s.sent)
@@ -80,10 +83,8 @@ export const useAccount = (id: AccountId) => {
   const sent = useMoney((s) => s.sent)
   const account = ACCOUNTS.find((a) => a.id === id) ?? ACCOUNTS[0]
   if (id !== 'all' && id !== 'everyday') return account
-  return { ...account, balance: sent.reduce((balance, t) => balance + t.amount, account.balance) }
+  return { ...account, balance: sent.reduce((total, t) => total + cents(t.amount), cents(account.balance)) / 100 }
 }
-
-const cents = (n: number) => Math.round(n * 100)
 
 /**
  * December's budget. Starts from the demo totals, then moves individual transactions between categories (or out of the
